@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NginxSec Guard — Nginx Reverse Proxy Security &amp; TLS Auditor</title>
+  <meta name="description" content="100% client-side Nginx reverse proxy security and TLS hardening auditor catching off-by-slash alias path traversal, TLSv1/1.1, autoindex, rate-limit gaps, and SSRF.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">NGINX Security · Off-by-Slash · TLS 1.3 · Rate Limiting · 100% Client-Side</div>
+      <h1>NginxSec Guard</h1>
+      <p class="subtitle">Audit <code>nginx.conf</code> for off-by-slash <code>alias</code> path traversal, deprecated SSL/TLS protocols, <code>autoindex on</code>, missing <code>server_tokens off</code>, upload DoS, rate-limit gaps, and Host/SSRF injection.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/OnTechnologyCo/nginxsec-guard/releases/tag/v1.0.0" target="_blank" rel="noopener">Download CLI v1.0.0</a>
+        <a class="btn secondary" href="https://github.com/OnTechnologyCo/nginxsec-guard" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="toolbar">
+        <h2>Interactive nginx.conf Security Auditor</h2>
+        <div class="btn-group">
+          <button id="loadVulnerableBtn" class="btn small" type="button">Load Vulnerable nginx.conf</button>
+          <button id="loadHardenedBtn" class="btn small" type="button">Load Hardened nginx.conf</button>
+          <label class="btn small file-label">
+            Open Local .conf
+            <input id="fileInput" type="file" accept=".conf,.txt,text/plain">
+          </label>
+        </div>
+      </div>
+
+      <label for="confInput" class="sr-only">Nginx Config Input</label>
+      <textarea id="confInput" rows="13" spellcheck="false" placeholder="Paste nginx.conf here..."></textarea>
+
+      <div class="run-row">
+        <button id="auditBtn" class="btn primary" type="button">Audit nginx.conf</button>
+        <span id="metaBadge" class="meta-pill">Standard: NGINX Security &amp; Mozilla TLS 1.2/1.3</span>
+      </div>
+
+      <div id="scoreBanner" class="score-banner" role="status" aria-live="polite"></div>
+      <ul id="findingsList" class="findings-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>MIT Licensed · Built by <a href="https://github.com/OnTechnologyCo" target="_blank" rel="noopener">OnTechnologyCo</a> · Zero telemetry, zero server uploads.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
